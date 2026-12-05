@@ -1,12 +1,12 @@
 build/
-iflogo-ctan.zip
-iflogo.tds.zip
+iflogomaker-ctan.zip
+iflogomaker.tds.zip
 *.aux
 *.log
 *.toc
 *.out
 *.pdf
-!doc/iflogo-doc.pdf
+!doc/iflogomaker-doc.pdf
 *.fls
 *.fdb_latexmk
 *.synctex.gz
