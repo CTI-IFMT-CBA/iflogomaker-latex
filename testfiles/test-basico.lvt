@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{iflogomaker}
+\input{regression-test}
+\begin{document}
+\START
+\setbox0=\hbox{\iflogomaker[layout=horizontal, variacao=institucional, reserva=true]{25mm}}
+\typeout{H-INSTITUCIONAL: \the\wd0\space x \the\ht0}
+\setbox0=\hbox{\iflogomaker[layout=horizontal, variacao=nome, instituto={Mato Grosso}, reserva=true]{25mm}}
+\typeout{H-NOME: \the\wd0\space x \the\ht0}
+\setbox0=\hbox{\iflogomaker[layout=horizontal, variacao=nome-estrutura, instituto={Mato Grosso}, campus={Cuiabá - Cel. Octayde Jorge da Silva}]{18mm}}
+\typeout{H-CAMPUS: \the\wd0\space x \the\ht0}
+\setbox0=\hbox{\iflogomaker[layout=horizontal, variacao=completa, esquema=cinza]{20mm}}
+\typeout{H-COMPLETA: \the\wd0\space x \the\ht0}
+\setbox0=\hbox{\iflogomaker[layout=vertical, variacao=nome, instituto={Mato Grosso}, reserva=true]{25mm}}
+\typeout{V-NOME: \the\wd0\space x \the\ht0}
+\setbox0=\hbox{\iflogomaker[layout=vertical, variacao=nome-estrutura, instituto={Mato Grosso}, campus={Cuiabá \\ Cel. Octayde \\ Jorge da Silva}]{20mm}}
+\typeout{V-CAMPUS: \the\wd0\space x \the\ht0}
+\END
+\end{document}

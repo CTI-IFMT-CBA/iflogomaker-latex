@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{iflogomaker}
+\pagestyle{empty}
+\begin{document}
+
+\iflogomaker[layout=horizontal, variacao=nome, instituto={Mato Grosso}, reserva=true]{25mm}
+
+\iflogomaker[layout=horizontal, variacao=nome-estrutura,
+  instituto={Mato Grosso}, campus={Cuiabá - Cel. Octayde Jorge da Silva},
+  reserva=true]{25mm}
+
+\iflogomaker[layout=vertical, variacao=nome-estrutura,
+  instituto={Mato Grosso}, campus={Cuiabá - Cel. Octayde Jorge da Silva},
+  reserva=true]{25mm}
+
+\iflogomaker[layout=vertical, variacao=institucional,
+  esquema=mono-negativa, fundo=escuro, reserva=true]{20mm}
+
+\iflogomaker[layout=horizontal, variacao=completa-nome,
+  instituto={Mato Grosso}, esquema=cinza, reserva=true]{20mm}
+
+\end{document}
