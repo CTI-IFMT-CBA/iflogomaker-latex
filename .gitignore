@@ -1,12 +1,12 @@
 build/
-iflogomaker-ctan.zip
-iflogomaker.tds.zip
+instituto-federal-logomaker-ctan.zip
+instituto-federal-logomaker.tds.zip
 *.aux
 *.log
 *.toc
 *.out
 *.pdf
-!doc/iflogomaker-doc.pdf
+!doc/instituto-federal-logomaker-doc.pdf
 *.fls
 *.fdb_latexmk
 *.synctex.gz

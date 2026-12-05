@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Se você usar este pacote, cite como abaixo."
-title: "iflogomaker: a marca Instituto Federal em LaTeX"
+title: "instituto-federal-logomaker: a marca Instituto Federal em LaTeX"
 abstract: >-
   Pacote LaTeX (TikZ) para desenhar as assinaturas oficiais da marca
   Instituto Federal, conforme o Manual de Aplicação da Marca (3. ed., 2015).

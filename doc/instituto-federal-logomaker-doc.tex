@@ -4,14 +4,14 @@
 \usepackage[brazilian]{babel}
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage{array}
-\usepackage{iflogomaker}
+\usepackage{instituto-federal-logomaker}
 \usepackage{hyperref}
 
 \hypersetup{
   colorlinks=true,
   linkcolor=ifverde,
   urlcolor=ifvermelho,
-  pdftitle={Pacote iflogomaker: a marca Instituto Federal em LaTeX},
+  pdftitle={Pacote instituto-federal-logomaker: a marca Instituto Federal em LaTeX},
   pdfauthor={Robert de Amorim Pontes},
 }
 
@@ -27,7 +27,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 
-\title{\textbf{Pacote \textsf{iflogomaker}}\\[4pt]
+\title{\textbf{Pacote \textsf{instituto-federal-logomaker}}\\[4pt]
   \large A marca Instituto Federal em \LaTeX{} com TikZ}
 \author{Robert de Amorim Pontes\\\small robert.pontes@ifmt.edu.br\quad\url{https://orcid.org/0009-0005-6606-7755}}
 \date{v1.0.0 --- 5 de dezembro de 2026}
@@ -37,7 +37,7 @@
 
 \begin{abstract}
 \noindent
-O pacote \textsf{iflogomaker} desenha as assinaturas oficiais da marca Instituto
+O pacote \textsf{instituto-federal-logomaker} desenha as assinaturas oficiais da marca Instituto
 Federal diretamente em documentos \LaTeX, a partir de um único parâmetro de
 escala. A geometria segue o \emph{Manual de Aplicação da Marca Instituto
 Federal}, 3.~ed. (2015), instituído pela Portaria Setec/MEC n.~31/2015:
@@ -65,16 +65,16 @@ independentemente da variação escolhida.
 
 \subsection{Instalação local}
 
-Copie \texttt{iflogomaker.sty} para uma pasta visível ao \TeX{} e execute
+Copie \texttt{instituto-federal-logomaker.sty} para uma pasta visível ao \TeX{} e execute
 \texttt{mktexlsr}. Por exemplo, em uma instalação TeX Live por usuário:
 
 \begin{verbatim}
-mkdir -p ~/texmf/tex/latex/iflogomaker
-cp iflogomaker.sty ~/texmf/tex/latex/iflogomaker/
+mkdir -p ~/texmf/tex/latex/instituto-federal-logomaker
+cp instituto-federal-logomaker.sty ~/texmf/tex/latex/instituto-federal-logomaker/
 mktexlsr ~/texmf
 \end{verbatim}
 
-Em seguida, use \verb|\usepackage{iflogomaker}| no preâmbulo. Para uma pasta
+Em seguida, use \verb|\usepackage{instituto-federal-logomaker}| no preâmbulo. Para uma pasta
 local ao projeto, compile com \verb|TEXINPUTS=./latex:|.
 
 \subsection{Fonte}
@@ -90,7 +90,7 @@ sans-serif padrão.
 \section{Uso}
 
 \begin{verbatim}
-\usepackage{iflogomaker}
+\usepackage{instituto-federal-logomaker}
 
 \iflogomaker[layout=horizontal, variacao=nome,
         instituto={Mato Grosso}]{25mm}

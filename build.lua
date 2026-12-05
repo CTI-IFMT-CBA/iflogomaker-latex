@@ -1,17 +1,17 @@
--- Configuração l3build do pacote iflogomaker
-module = "iflogomaker"
+-- Configuração l3build do pacote instituto-federal-logomaker
+module = "instituto-federal-logomaker"
 
-sourcefiles = {"iflogomaker.sty"}
+sourcefiles = {"instituto-federal-logomaker.sty"}
 
 docfiledir = "doc"
-typesetfiles = {"iflogomaker-doc.tex"}
+typesetfiles = {"instituto-federal-logomaker-doc.tex"}
 typesetruns = 2
 
 testfiledir = "testfiles"
 checkengines = {"pdftex"}
 stdengine = "pdftex"
 
-installfiles = {"iflogomaker.sty"}
+installfiles = {"instituto-federal-logomaker.sty"}
 unpackfiles = {}
 
 -- Arquivos de texto enviados à CTAN (l3build copia LICENSE/README/CHANGELOG
