@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{array}
+\usepackage{iflogomaker}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ifverde,
+  urlcolor=ifvermelho,
+  pdftitle={Pacote iflogomaker: a marca Instituto Federal em LaTeX},
+  pdfauthor={Robert de Amorim Pontes},
+}
+
+\newcommand{\opcao}[1]{\texttt{#1}}
+\newcommand{\exemplo}[1]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering #1
+  \end{minipage}
+  \par\medskip
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{\textbf{Pacote \textsf{iflogomaker}}\\[4pt]
+  \large A marca Instituto Federal em \LaTeX{} com TikZ}
+\author{Robert de Amorim Pontes\\\small robert.pontes@ifmt.edu.br\quad\url{https://orcid.org/0009-0005-6606-7755}}
+\date{v1.0.0 --- 5 de dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+O pacote \textsf{iflogomaker} desenha as assinaturas oficiais da marca Instituto
+Federal diretamente em documentos \LaTeX, a partir de um único parâmetro de
+escala. A geometria segue o \emph{Manual de Aplicação da Marca Instituto
+Federal}, 3.~ed. (2015), instituído pela Portaria Setec/MEC n.~31/2015:
+malha de módulos de lado~$x$, gutter de $0{,}20x$, raio de $0{,}10x$,
+círculo de $1{,}10x$ e tipografia Open Sans. O pacote funciona com pdf\LaTeX,
+Xe\LaTeX{} e Lua\LaTeX.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introdução}
+
+A marca do Instituto Federal é construída sobre uma malha de módulos
+quadrados de lado~$x$. O símbolo ocupa uma matriz de 3 colunas por 4 linhas,
+com um círculo vermelho de $1{,}10x$ na célula superior esquerda, e o bloco
+tipográfico é alinhado às linhas dessa malha. O pacote reproduz essa
+construção em TikZ, com todas as medidas derivadas de $x$.
+
+O argumento obrigatório de \verb|\iflogomaker| é a \textbf{altura total do
+símbolo} (incluindo o pequeno transbordo do círculo), e não o tamanho da
+fonte. Assim, \verb|\iflogomaker{25mm}| produz um símbolo de 25\,mm de altura,
+independentemente da variação escolhida.
+
+\section{Instalação}
+
+\subsection{Instalação local}
+
+Copie \texttt{iflogomaker.sty} para uma pasta visível ao \TeX{} e execute
+\texttt{mktexlsr}. Por exemplo, em uma instalação TeX Live por usuário:
+
+\begin{verbatim}
+mkdir -p ~/texmf/tex/latex/iflogomaker
+cp iflogomaker.sty ~/texmf/tex/latex/iflogomaker/
+mktexlsr ~/texmf
+\end{verbatim}
+
+Em seguida, use \verb|\usepackage{iflogomaker}| no preâmbulo. Para uma pasta
+local ao projeto, compile com \verb|TEXINPUTS=./latex:|.
+
+\subsection{Fonte}
+
+O uso da Open Sans é \textbf{obrigatório} (manual, p.~16). Com pdf\LaTeX, o
+pacote carrega o \textsf{opensans} e interrompe a compilação com erro
+explícito se ele não estiver instalado. Com Xe\LaTeX{} ou Lua\LaTeX, carrega
+\textsf{fontspec} e procura a fonte no sistema ou os arquivos
+\texttt{OpenSans-Regular.ttf}/\texttt{OpenSans-Bold.ttf} da distribuição
+\TeX; se não encontrar, também emite erro. Não há queda silenciosa para a
+sans-serif padrão.
+
+\section{Uso}
+
+\begin{verbatim}
+\usepackage{iflogomaker}
+
+\iflogomaker[layout=horizontal, variacao=nome,
+        instituto={Mato Grosso}]{25mm}
+\end{verbatim}
+
+\exemplo{\iflogomaker[layout=horizontal, variacao=nome,
+  instituto={Mato Grosso}]{25mm}}
+
+\section{Chaves}
+
+Todas as chaves são opcionais e têm valores padrão conservadores.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{11.2cm}@{}}
+\hline
+Chave & Valores e efeito \\
+\hline
+\opcao{layout} & \opcao{horizontal} (padrão) ou \opcao{vertical}. Alias:
+  \opcao{orientacao}. \\
+\opcao{variacao} & \opcao{institucional}, \opcao{nome} (padrão),
+  \opcao{nome-estrutura}, \opcao{completa} ou \opcao{completa-nome}.
+  Aliases: \opcao{pura}, \opcao{padrao}, \opcao{campus}. \\
+\opcao{instituto} & Nome exibido na segunda linha (ex.: \opcao{Mato Grosso}). \\
+\opcao{campus} & Nome da estrutura (ex.: \opcao{Cuiabá - Cel. Octayde Jorge
+  da Silva}). Aceita \verb|\\| para quebrar em duas linhas. \\
+\opcao{tipo-estrutura} & Tipo da unidade: \opcao{Campus} (padrão),
+  \opcao{Campus Avançado}, \opcao{Polo de Inovação}, \opcao{Reitoria} etc. \\
+\opcao{esquema} & \opcao{colorida} (padrão), \opcao{colorida-escura},
+  \opcao{mono-positiva}, \opcao{mono-negativa} ou \opcao{cinza}. \\
+\opcao{fundo} & \opcao{transparente} (padrão), \opcao{branco} ou
+  \opcao{escuro}. A caixa branca ativa automaticamente a reserva de $1x$. \\
+\opcao{reserva} & \opcao{true} acrescenta a reserva de integridade de $1x$
+  ao redor da marca. \\
+\opcao{cooperada} & \opcao{true} reserva $3x$ para assinatura cooperada. \\
+\opcao{lado-cooperada} & \opcao{direita} (padrão), \opcao{esquerda},
+  \opcao{cima} ou \opcao{baixo}. \\
+\opcao{separador} & \opcao{true} (padrão) desenha a régua verde antes do
+  bloco da estrutura na versão vertical. \\
+\opcao{estrito} & \opcao{true} transforma o aviso de redução máxima em erro. \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Variações horizontais}
+
+\subsection{Marca institucional}
+
+\begin{verbatim}
+\iflogomaker[layout=horizontal, variacao=institucional]{20mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=horizontal, variacao=institucional]{20mm}}
+
+\subsection{Marca + nome do instituto}
+
+O nome ocupa a segunda linha, alinhada à quarta linha de módulos.
+
+\begin{verbatim}
+\iflogomaker[layout=horizontal, variacao=nome,
+        instituto={Mato Grosso}]{20mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=horizontal, variacao=nome,
+  instituto={Mato Grosso}]{20mm}}
+
+\subsection{Marca + nome + campus/estrutura}
+
+\begin{verbatim}
+\iflogomaker[layout=horizontal, variacao=nome-estrutura,
+        instituto={Mato Grosso},
+        campus={Cuiabá - Cel. Octayde Jorge da Silva}]{18mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=horizontal, variacao=nome-estrutura,
+  instituto={Mato Grosso},
+  campus={Cuiabá - Cel. Octayde Jorge da Silva}]{18mm}}
+
+\subsection{Marca institucional completa}
+
+\begin{verbatim}
+\iflogomaker[layout=horizontal, variacao=completa]{18mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=horizontal, variacao=completa]{18mm}}
+
+\subsection{Completa + nome do instituto}
+
+\begin{verbatim}
+\iflogomaker[layout=horizontal, variacao=completa-nome,
+        instituto={Mato Grosso}]{16mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=horizontal, variacao=completa-nome,
+  instituto={Mato Grosso}]{16mm}}
+
+\section{Variações verticais}
+
+A versão vertical não existe com a linha \emph{DE EDUCAÇÃO, CIÊNCIA E
+TECNOLOGIA}; o manual veda expressamente essa combinação (p.~11 e p.~17).
+O pacote recusa a geração.
+
+\subsection{Vertical institucional}
+
+\begin{verbatim}
+\iflogomaker[layout=vertical, variacao=institucional]{18mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=vertical, variacao=institucional]{18mm}}
+
+\subsection{Vertical + nome}
+
+\begin{verbatim}
+\iflogomaker[layout=vertical, variacao=nome, instituto={Mato Grosso}]{18mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=vertical, variacao=nome, instituto={Mato Grosso}]{18mm}}
+
+\subsection{Vertical + nome + campus}
+
+O bloco da estrutura é separado por uma régua verde, como no manual
+(p.~8 e p.~11). O tipo da unidade fica na primeira linha, junto com as
+primeiras palavras do nome; use \verb|\\| para controlar as demais quebras.
+
+\begin{verbatim}
+\iflogomaker[layout=vertical, variacao=nome-estrutura,
+        instituto={Mato Grosso},
+        campus={Cuiabá \\ Cel. Octayde \\ Jorge da Silva}]{16mm}
+\end{verbatim}
+\exemplo{\iflogomaker[layout=vertical, variacao=nome-estrutura,
+  instituto={Mato Grosso},
+  campus={Cuiabá \\ Cel. Octayde \\ Jorge da Silva}]{16mm}}
+
+\section{Cores}
+
+A paleta oficial é verde \texttt{\#2F9E41} (Pantone 362~C), vermelho
+\texttt{\#CD191E} (Pantone 187~C) e preto (Pantone Process Black~C).
+
+\exemplo{%
+  \iflogomaker[esquema=colorida, variacao=nome, instituto={Mato Grosso}]{12mm}\hspace{8mm}%
+  \iflogomaker[esquema=cinza, variacao=nome, instituto={Mato Grosso}]{12mm}\hspace{8mm}%
+  \iflogomaker[esquema=mono-positiva, variacao=nome, instituto={Mato Grosso}]{12mm}%
+}
+
+Sobre fundo escuro, use \opcao{colorida-escura} (tipografia branca) ou
+\opcao{mono-negativa}:
+
+\exemplo{%
+  \iflogomaker[esquema=colorida-escura, fundo=escuro,
+          variacao=nome, instituto={Mato Grosso}]{12mm}%
+  \hspace{6mm}%
+  \iflogomaker[esquema=mono-negativa, fundo=escuro,
+          variacao=nome, instituto={Mato Grosso}]{12mm}%
+}
+
+\section{Áreas de proteção e assinatura cooperada}
+
+A reserva de integridade de $1x$ é obtida com \opcao{reserva=true}; o fundo
+branco de proteção com \opcao{fundo=branco}. Para compor ao lado de outra
+marca, \opcao{cooperada=true} acrescenta $3x$ no lado indicado.
+
+\begin{verbatim}
+\iflogomaker[variacao=nome, instituto={Mato Grosso},
+        fundo=branco, cooperada=true]{20mm}
+\end{verbatim}
+
+\section{Redução máxima e erros}
+
+O manual proíbe o símbolo menor que 1\,cm (impressão) ou 30\,px (tela). O
+pacote emite um aviso abaixo de 10\,mm e um erro com \opcao{estrito=true}.
+Combinações vedadas e campos ausentes geram erro com orientação de correção.
+
+\section{Fontes e motores}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\hline
+Motor & Fonte & Seleção \\
+\hline
+pdf\LaTeX & Open Sans (pacote \textsf{opensans}) & \verb|\opensans| \\
+Xe\LaTeX / Lua\LaTeX & Open Sans (\textsf{fontspec}) & \verb|\newfontfamily| \\
+\hline
+\end{tabular}
+\end{center}
+
+A altura de caixa é medida na fonte realmente carregada, de modo que
+$0{,}75x$ de caixa corresponda ao desenho do manual em qualquer motor.
+
+\section{Geometria}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Elemento & Valor \\
+\hline
+Módulo & $x$ \\
+Gutter & $0{,}20x$ \\
+Raio dos cantos & $0{,}10x$ \\
+Círculo & $1{,}10x$, centro da célula (1,1) \\
+Malha & $3{,}40x \times 4{,}60x$ \\
+Símbolo (caixa) & $3{,}45x \times 4{,}65x$ \\
+Afastamento horizontal & $0{,}50x$ \\
+Afastamento vertical & $0{,}70x$ \\
+Entrelinha & $1{,}20x$ \\
+Caixa regular & $0{,}75x$ \\
+Caixa da marca & $1{,}00x$ \\
+Reserva & $1{,}00x$ \\
+Cooperada & $3{,}00x$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Licença}
+
+Este pacote é distribuído sob a LaTeX Project Public License, versão 1.3c ou
+posterior (arquivo \texttt{LICENSE}). O código-fonte do gerador Python que
+produz as mesmas assinaturas em SVG, PNG e PDF está em
+\url{https://github.com/CTI-IFMT-CBA/iflogomaker}. A marca Instituto Federal é
+um símbolo institucional do Governo Federal; este pacote não concede
+qualquer direito sobre ela.
+
+\end{document}

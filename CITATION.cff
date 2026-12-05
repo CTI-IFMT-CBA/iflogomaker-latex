@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Se você usar este pacote, cite como abaixo."
+title: "iflogomaker: a marca Instituto Federal em LaTeX"
+abstract: >-
+  Pacote LaTeX (TikZ) para desenhar as assinaturas oficiais da marca
+  Instituto Federal, conforme o Manual de Aplicação da Marca (3. ed., 2015).
+type: software
+authors:
+  - family-names: Pontes
+    given-names: Robert de Amorim
+    alias: geosmina
+    email: robert.pontes@ifmt.edu.br
+    orcid: "https://orcid.org/0009-0005-6606-7755"
+    website: "https://github.com/geosmina"
+license: LPPL-1.3c
+repository-code: "https://github.com/CTI-IFMT-CBA/iflogomaker-latex"
+url: "https://github.com/CTI-IFMT-CBA/iflogomaker-latex"
+version: 1.0.0
+date-released: 2026-12-05
+keywords:
+  - instituto federal
+  - latex
+  - tikz
+  - marca
+  - logo
