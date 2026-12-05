@@ -113,8 +113,10 @@ mesmas assinaturas em SVG, PNG e PDF a partir do mesmo núcleo geométrico.
       year    = {2026},
       version = {1.0.0},
       url     = {https://github.com/CTI-IFMT-CBA/iflogomaker-latex},
-      note    = {DOI: a definir no Zenodo}
+      doi     = {10.5281/zenodo.24867271}
     }
+
+DOI: [10.5281/zenodo.24867271](https://doi.org/10.5281/zenodo.24867271)
 
 ## Uso de IA generativa
 
